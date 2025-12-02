@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Terrazul Brand Colors - Paleta Oficial */
+    --background: 225 100% 97%;
+    --foreground: 236 91% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 236 91% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 236 91% 20%;
+
+    /* Primary: Azul Terrazul (#0D1799) */
+    --primary: 236 91% 33%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Azul Medio (#2C3FA1) */
+    --secondary: 233 57% 41%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted: Grises suaves */
+    --muted: 225 40% 94%;
+    --muted-foreground: 236 20% 50%;
+
+    /* Accent: Azul Claro (#A5C7FF) */
+    --accent: 216 100% 82%;
+    --accent-foreground: 236 91% 33%;
+
+    /* Terrazul Extended Palette */
+    --terrazul-deep: 236 91% 33%;      /* #0D1799 */
+    --terrazul-medium: 233 57% 41%;    /* #2C3FA1 */
+    --terrazul-light: 216 100% 82%;    /* #A5C7FF */
+    --terrazul-pale: 225 100% 97%;     /* #EFF4FF */
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 40% 90%;
+    --input: 225 40% 92%;
+    --ring: 236 91% 33%;
+
+    --radius: 0.5rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(236 91% 33%), hsl(233 57% 41%));
+    --gradient-light: linear-gradient(180deg, hsl(225 100% 97%), hsl(216 100% 82%));
+    --gradient-hero: linear-gradient(135deg, hsl(236 91% 33%) 0%, hsl(233 57% 41%) 50%, hsl(216 100% 82%) 100%);
+    
+    /* Shadows */
+    --shadow-elegant: 0 4px 20px hsl(236 91% 33% / 0.1);
+    --shadow-glow: 0 8px 32px hsl(236 91% 33% / 0.2);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 236 40% 8%;
+    --foreground: 225 100% 97%;
+
+    --card: 236 30% 12%;
+    --card-foreground: 225 100% 97%;
+
+    --popover: 236 30% 12%;
+    --popover-foreground: 225 100% 97%;
+
+    --primary: 216 100% 82%;
+    --primary-foreground: 236 91% 20%;
+
+    --secondary: 233 57% 41%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 236 30% 18%;
+    --muted-foreground: 225 20% 65%;
+
+    --accent: 216 100% 82%;
+    --accent-foreground: 236 91% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 225 100% 97%;
+
+    --border: 236 30% 20%;
+    --input: 236 30% 18%;
+    --ring: 216 100% 82%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .cosmic-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .animate-glow {
+    animation: glow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { box-shadow: 0 0 20px hsl(217 91% 60% / 0.3); }
+    to { box-shadow: 0 0 40px hsl(217 91% 60% / 0.6); }
+  }
+}
